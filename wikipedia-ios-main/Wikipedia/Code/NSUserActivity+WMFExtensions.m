@@ -5,6 +5,8 @@
 @import MobileCoreServices;
 
 NSString *const WMFNavigateToActivityNotification = @"WMFNavigateToActivityNotification";
+NSString *const WMFPlacesLatitudeKey = @"WMFPlacesLatitude";
+NSString *const WMFPlacesLongitudeKey = @"WMFPlacesLongitude";
 
 // Use to suppress "User-facing text should use localized string macro" Analyzer warning
 // where appropriate.
@@ -62,15 +64,32 @@ __attribute__((annotate("returns_localized_nsstring"))) static inline NSString *
 + (instancetype)wmf_placesActivityWithURL:(NSURL *)activityURL {
     NSURLComponents *components = [NSURLComponents componentsWithURL:activityURL resolvingAgainstBaseURL:NO];
     NSURL *articleURL = nil;
+    NSNumber *latitude = nil;
+    NSNumber *longitude = nil;
     for (NSURLQueryItem *item in components.queryItems) {
         if ([item.name isEqualToString:@"WMFArticleURL"]) {
             NSString *articleURLString = item.value;
             articleURL = [NSURL URLWithString:articleURLString];
-            break;
+        } else if ([item.name isEqualToString:@"lat"]) {
+            latitude = @([item.value doubleValue]);
+        } else if ([item.name isEqualToString:@"long"]) {
+            longitude = @([item.value doubleValue]);
         }
     }
     NSUserActivity *activity = [self wmf_pageActivityWithName:@"Places"];
-    activity.webpageURL = articleURL;
+    
+    // Set webpage URL if article URL is provided (backward compatibility)
+    if (articleURL) {
+        activity.webpageURL = articleURL;
+    }
+    
+    // Add coordinates to userInfo if both lat and long are provided
+    if (latitude && longitude) {
+        NSMutableDictionary *userInfo = [activity.userInfo mutableCopy] ?: [NSMutableDictionary new];
+        userInfo[WMFPlacesLatitudeKey] = latitude;
+        userInfo[WMFPlacesLongitudeKey] = longitude;
+        activity.userInfo = userInfo;
+    }
     return activity;
 }
 
@@ -318,6 +337,33 @@ __attribute__((annotate("returns_localized_nsstring"))) static inline NSString *
         components.queryItems = @[item];
     }
     return components.URL;
+}
+
+- (BOOL)wmf_hasCoordinate {
+    NSNumber *latitude = self.userInfo[WMFPlacesLatitudeKey];
+    NSNumber *longitude = self.userInfo[WMFPlacesLongitudeKey];
+
+    if (!latitude || !longitude) {
+        return NO;
+    }
+
+    double lat = [latitude doubleValue];
+    double lon = [longitude doubleValue];
+
+    // Validate coordinate ranges
+    // Latitude: -90 to +90, Longitude: -180 to +180
+    return (lat >= -90.0 && lat <= 90.0 && lon >= -180.0 && lon <= 180.0);
+}
+
+- (CLLocationCoordinate2D)wmf_coordinate {
+    if (![self wmf_hasCoordinate]) {
+        return kCLLocationCoordinate2DInvalid;
+    }
+
+    NSNumber *latitude = self.userInfo[WMFPlacesLatitudeKey];
+    NSNumber *longitude = self.userInfo[WMFPlacesLongitudeKey];
+
+    return CLLocationCoordinate2DMake([latitude doubleValue], [longitude doubleValue]);
 }
 
 @end

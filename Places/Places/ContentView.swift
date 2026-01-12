@@ -63,7 +63,7 @@ struct ContentView: View {
     }
     
     func openLocation(_ location: Location) {
-        guard let url = URL(string: "wikipedia://places?lat=\(location.latitude)&lon=\(location.longitude)") else {
+        guard let url = URL(string: "wikipedia://places?lat=\(location.latitude)&long=\(location.longitude)") else {
             return // This should never happen
         }
         UIApplication.shared.open(url)
