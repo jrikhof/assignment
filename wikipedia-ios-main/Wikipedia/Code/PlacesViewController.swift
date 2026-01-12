@@ -50,6 +50,8 @@ class PlacesViewController: ArticleLocationCollectionViewController, UISearchBar
     fileprivate var currentSearchRegion: MKCoordinateRegion?
     fileprivate var performDefaultSearchOnNextMapRegionUpdate = false
     fileprivate var isMovingToRegion = false
+    
+    fileprivate var pendingCoordinate: CLLocationCoordinate2D?
 
     fileprivate var previouslySelectedArticlePlaceIdentifier: Int?
     fileprivate var didYouMeanSearch: PlaceSearch?
@@ -185,6 +187,11 @@ class PlacesViewController: ArticleLocationCollectionViewController, UISearchBar
         overlaySliderPanGestureRecognizer = panGR
 
         self.view.layoutIfNeeded()
+        
+        if let coordinate = pendingCoordinate {
+            pendingCoordinate = nil
+            showCoordinate(coordinate)
+        }
     }
 
     override func viewWillAppear(_ animated: Bool) {
@@ -231,6 +238,14 @@ class PlacesViewController: ArticleLocationCollectionViewController, UISearchBar
     override func viewDidAppear(_ animated: Bool) {
         super.viewDidAppear(animated)
         ArticleTabsFunnel.shared.logIconImpression(interface: .places, project: nil)
+        
+        if let coordinate = pendingCoordinate {
+            pendingCoordinate = nil
+            // Use a delay to ensure map is ready
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) { [weak self] in
+                self?.showCoordinate(coordinate)
+            }
+        }
     }
 
     override func viewWillDisappear(_ animated: Bool) {
@@ -2549,6 +2564,32 @@ extension PlacesViewController {
             locationManager.stopMonitoringLocation()
             performDefaultSearchIfNecessary(withRegion: nil)
         }
+    }
+}
+
+// MARK: - Show Places by Coordinates
+
+extension PlacesViewController {
+    @objc func showLocation(_ coordinate: CLLocationCoordinate2D) {
+        if !isViewLoaded {
+            pendingCoordinate = coordinate
+            return
+        }
+
+        showCoordinate(coordinate)
+    }
+    
+    private func showCoordinate(_ coordinate: CLLocationCoordinate2D) {
+        updateViewModeToMap()
+
+        let span = MKCoordinateSpan(latitudeDelta: 0.02, longitudeDelta: 0.02)
+        let region = MKCoordinateRegion(center: coordinate, span: span)
+
+        isMovingToRegion = true
+        performDefaultSearchOnNextMapRegionUpdate = true
+        
+        mapView.setRegion(region, animated: true)
+        currentSearchRegion = region
     }
 }
 
