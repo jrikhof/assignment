@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="160" height="160" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Radial glow gradient -->
+    <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%">
+      <stop offset="25%" stop-color="#00B4B4" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#00B4B4" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Pin body gradient -->
+    <linearGradient id="pinBodyGradient" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2F1"/>
+    </linearGradient>
+    
+    <!-- Inner circle gradient -->
+    <radialGradient id="innerCircleGradient" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#00A5A5"/>
+      <stop offset="100%" stop-color="#007A7A"/>
+    </radialGradient>
+    
+    <!-- Shadow filter -->
+    <filter id="pinShadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+  
+  <!-- Pulsing ring -->
+  <circle 
+    cx="80" 
+    cy="80" 
+    r="79" 
+    fill="none"
+    stroke="#00B4B4"
+    stroke-width="2"
+    stroke-opacity="0.3"
+  />
+  
+  <!-- Glow circle -->
+  <circle 
+    cx="80" 
+    cy="80" 
+    r="80" 
+    fill="url(#glowGradient)"
+  />
+  
+  <!-- Pin body with shadow -->
+  <path 
+    d="M80 27
+       C62 27 47 42 47 58
+       C47 78 80 105 80 105
+       C80 105 113 78 113 58
+       C113 42 98 27 80 27Z"
+    fill="url(#pinBodyGradient)"
+    filter="url(#pinShadow)"
+  />
+  
+  <!-- Pin body highlight -->
+  <path 
+    d="M80 31
+       C68 31 53 41 53 52
+       C58 40 68 35 80 35
+       C85 35 88 37 88 42
+       C82 35 72 31 80 31Z"
+    fill="rgba(255,255,255,0.3)"
+  />
+  
+  <!-- Inner teal circle -->
+  <circle 
+    cx="80" 
+    cy="53" 
+    r="14" 
+    fill="url(#innerCircleGradient)"
+  />
+  
+  <!-- Inner highlight -->
+  <ellipse 
+    cx="74" 
+    cy="48" 
+    rx="4.9" 
+    ry="4.9" 
+    fill="rgba(255,255,255,0.5)"
+  />
+</svg>

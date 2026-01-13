@@ -6,6 +6,13 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		90F859072F16F26F003ACC34 /* PlacesData in Frameworks */ = {isa = PBXBuildFile; productRef = 90F859062F16F26F003ACC34 /* PlacesData */; };
+		90F859092F16F26F003ACC34 /* PlacesDomain in Frameworks */ = {isa = PBXBuildFile; productRef = 90F859082F16F26F003ACC34 /* PlacesDomain */; };
+		90F8590B2F16F26F003ACC34 /* PlacesUI in Frameworks */ = {isa = PBXBuildFile; productRef = 90F8590A2F16F26F003ACC34 /* PlacesUI */; };
+		90F8590D2F16F26F003ACC34 /* Utils in Frameworks */ = {isa = PBXBuildFile; productRef = 90F8590C2F16F26F003ACC34 /* Utils */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		90F858892F158C51003ACC34 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -27,6 +34,7 @@
 		90F8587B2F158C4F003ACC34 /* Places.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Places.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		90F858882F158C51003ACC34 /* PlacesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PlacesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		90F858922F158C51003ACC34 /* PlacesUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PlacesUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		90F8590E2F16F8B0003ACC34 /* Places.xctestplan */ = {isa = PBXFileReference; lastKnownFileType = text; name = Places.xctestplan; path = TestPlans/Places.xctestplan; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -65,6 +73,10 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				90F8590B2F16F26F003ACC34 /* PlacesUI in Frameworks */,
+				90F859092F16F26F003ACC34 /* PlacesDomain in Frameworks */,
+				90F8590D2F16F26F003ACC34 /* Utils in Frameworks */,
+				90F859072F16F26F003ACC34 /* PlacesData in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -88,6 +100,7 @@
 		90F858722F158C4F003ACC34 = {
 			isa = PBXGroup;
 			children = (
+				90F8590E2F16F8B0003ACC34 /* Places.xctestplan */,
 				90F8587D2F158C4F003ACC34 /* Places */,
 				90F8588B2F158C51003ACC34 /* PlacesTests */,
 				90F858952F158C51003ACC34 /* PlacesUITests */,
@@ -119,12 +132,20 @@
 			buildRules = (
 			);
 			dependencies = (
+				90F858F22F16F116003ACC34 /* PBXTargetDependency */,
+				90F858F42F16F116003ACC34 /* PBXTargetDependency */,
+				90F858EE2F16F0EC003ACC34 /* PBXTargetDependency */,
+				90F858F02F16F0EC003ACC34 /* PBXTargetDependency */,
 			);
 			fileSystemSynchronizedGroups = (
 				90F8587D2F158C4F003ACC34 /* Places */,
 			);
 			name = Places;
 			packageProductDependencies = (
+				90F859062F16F26F003ACC34 /* PlacesData */,
+				90F859082F16F26F003ACC34 /* PlacesDomain */,
+				90F8590A2F16F26F003ACC34 /* PlacesUI */,
+				90F8590C2F16F26F003ACC34 /* Utils */,
 			);
 			productName = Places;
 			productReference = 90F8587B2F158C4F003ACC34 /* Places.app */;
@@ -208,6 +229,9 @@
 			);
 			mainGroup = 90F858722F158C4F003ACC34;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				90F859052F16F26F003ACC34 /* XCLocalSwiftPackageReference "PlacesLib" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 90F8587C2F158C4F003ACC34 /* Products */;
 			projectDirPath = "";
@@ -278,6 +302,22 @@
 			isa = PBXTargetDependency;
 			target = 90F8587A2F158C4F003ACC34 /* Places */;
 			targetProxy = 90F858932F158C51003ACC34 /* PBXContainerItemProxy */;
+		};
+		90F858EE2F16F0EC003ACC34 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 90F858ED2F16F0EC003ACC34 /* PlacesUI */;
+		};
+		90F858F02F16F0EC003ACC34 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 90F858EF2F16F0EC003ACC34 /* Utils */;
+		};
+		90F858F22F16F116003ACC34 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 90F858F12F16F116003ACC34 /* PlacesData */;
+		};
+		90F858F42F16F116003ACC34 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			productRef = 90F858F32F16F116003ACC34 /* PlacesDomain */;
 		};
 /* End PBXTargetDependency section */
 
@@ -408,14 +448,17 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = R36MP599H2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Places/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -440,14 +483,17 @@
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = R36MP599H2;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Places/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -585,6 +631,48 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		90F859052F16F26F003ACC34 /* XCLocalSwiftPackageReference "PlacesLib" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = PlacesLib;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		90F858ED2F16F0EC003ACC34 /* PlacesUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlacesUI;
+		};
+		90F858EF2F16F0EC003ACC34 /* Utils */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Utils;
+		};
+		90F858F12F16F116003ACC34 /* PlacesData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlacesData;
+		};
+		90F858F32F16F116003ACC34 /* PlacesDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlacesDomain;
+		};
+		90F859062F16F26F003ACC34 /* PlacesData */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlacesData;
+		};
+		90F859082F16F26F003ACC34 /* PlacesDomain */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlacesDomain;
+		};
+		90F8590A2F16F26F003ACC34 /* PlacesUI */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = PlacesUI;
+		};
+		90F8590C2F16F26F003ACC34 /* Utils */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = Utils;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 90F858732F158C4F003ACC34 /* Project object */;
 }

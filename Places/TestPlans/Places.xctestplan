@@ -1,0 +1,30 @@
+{
+  "configurations" : [
+    {
+      "id" : "48FC6ECC-80EB-4689-BDF1-857FBDCED6E0",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:Places.xcodeproj",
+      "identifier" : "90F8587A2F158C4F003ACC34",
+      "name" : "Places"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:Places.xcodeproj",
+        "identifier" : "90F858872F158C51003ACC34",
+        "name" : "PlacesTests"
+      }
+    }
+  ],
+  "version" : 1
+}

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="390" height="844" viewBox="0 0 390 844" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- Main background gradient -->
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#004D4D"/>
+      <stop offset="50%" stop-color="#003D3D"/>
+      <stop offset="100%" stop-color="#002A2A"/>
+    </linearGradient>
+    
+    <!-- Glass highlight (top) -->
+    <radialGradient id="glassHighlight" cx="50%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.3"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    
+    <!-- Bottom glow -->
+    <radialGradient id="bottomGlow" cx="50%" cy="100%" r="80%">
+      <stop offset="0%" stop-color="#00B4B4" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#00B4B4" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="390" height="844" fill="url(#bgGradient)"/>
+  
+  <!-- Glass highlight layer -->
+  <ellipse cx="195" cy="0" rx="300" ry="506" fill="url(#glassHighlight)"/>
+  
+  <!-- Bottom glow layer -->
+  <ellipse cx="195" cy="844" rx="300" ry="337" fill="url(#bottomGlow)"/>
+</svg>
